@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WPS 오진양행 미팅 보고 — SPC 설립 및 사업 구조 검토</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* ── Pretendard (CDN) ── */
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+
+    :root {
+      --navy: #1a2a3a;
+      --gray-line: #dee2e6;
+      --gray-bg: #e9ecef;
+      --body-size: 15px;
+      --line-height: 1.7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Pretendard', 'Noto Serif KR', sans-serif;
+      font-size: var(--body-size);
+      line-height: var(--line-height);
+      color: #111;
+      background: #fff;
+    }
+
+    /* ── 공통 페이지 래퍼 ── */
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      padding: 18mm 17mm;
+      background: #fff;
+    }
+
+    /* ── 커버 ── */
+    .cover {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 297mm;
+      padding: 18mm 17mm;
+      background: #fff;
+      width: 210mm;
+      margin: 0 auto;
+    }
+
+    .cover-label {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #555;
+      margin-bottom: 32px;
+    }
+
+    .cover-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.3;
+      margin-bottom: 14px;
+    }
+
+    .cover-subtitle {
+      font-size: 18px;
+      color: #444;
+      font-weight: 400;
+      margin-bottom: 56px;
+    }
+
+    .cover-divider {
+      width: 60px;
+      height: 4px;
+      background: var(--navy);
+      margin-bottom: 48px;
+    }
+
+    .cover-meta {
+      font-size: 14px;
+      color: #333;
+      line-height: 2;
+    }
+
+    .cover-meta strong {
+      color: var(--navy);
+    }
+
+    /* ── 섹션 공통 ── */
+    .section {
+      margin-bottom: 36px;
+    }
+
+    .section-header {
+      padding-left: 14px;
+      border-left: 4px solid var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .section-header h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.4;
+    }
+
+    .section-divider {
+      border: none;
+      border-top: 1px solid #ccc;
+      margin-bottom: 18px;
+    }
+
+    /* ── 서브 섹션 ── */
+    .sub-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1a2a3a;
+      margin: 18px 0 6px;
+    }
+
+    /* ── 본문 단락 ── */
+    p {
+      margin-bottom: 10px;
+      font-size: var(--body-size);
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-bottom: 12px;
+    }
+
+    ul li {
+      margin-bottom: 5px;
+    }
+
+    /* ── 표 ── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+
+    th {
+      background: var(--gray-bg);
+      color: #111;
+      font-weight: 700;
+      border-bottom: 2px solid var(--gray-line);
+      padding: 9px 12px;
+      text-align: left;
+    }
+
+    td {
+      background: #fff;
+      padding: 8px 12px;
+      vertical-align: top;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    /* ── 강조 ── */
+    strong { font-weight: 700; }
+    u { text-decoration: underline; }
+
+    /* ── 인쇄 CSS ── */
+    @media print {
+      body { background: #fff; }
+
+      .page, .cover {
+        width: 210mm;
+        padding: 18mm 17mm;
+        margin: 0;
+      }
+
+      .cover {
+        page-break-after: always;
+      }
+
+      .section-page {
+        page-break-before: always;
+      }
+
+      table { page-break-inside: avoid; }
+    }
+
+    @page {
+      size: A4;
+      margin: 18mm 17mm;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ════════════════ COVER ════════════════ -->
+  <div class="cover">
+    <div class="cover-label">Business Report · Confidential</div>
+    <div class="cover-title">WPS 오진양행 미팅 보고</div>
+    <div class="cover-subtitle">SPC 설립 및 사업 구조 검토</div>
+    <div class="cover-divider"></div>
+    <div class="cover-meta">
+      <div><strong>날짜</strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 2026.03.31</div>
+      <div><strong>작성</strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 두꺼비세상 AX팀</div>
+      <div><strong>보고 대상</strong>&nbsp; 천상현 대표님 (법무법인 더 에이치 황해)</div>
+    </div>
+  </div>
+
+  <!-- ════════════════ SECTION 1 ════════════════ -->
+  <div class="page section-page">
+
+    <div class="section">
+      <div class="section-header">
+        <h2>1. Executive Summary</h2>
+      </div>
+      <hr class="section-divider">
+
+      <ul>
+        <li>2026.03.31 오진양행 차장·대리와 미팅 진행</li>
+        <li><strong>WPS(We Proudly Serve)</strong> 프로그램: 네슬레가 운영하는 스타벅스 B2B 커피 솔루션</li>
+        <li>오진양행: 네슬레 한국법인 공식 유통사 (원인터시스템과 함께 총 2곳)</li>
+        <li>SPC 설립 제안에 대해 오진양행 측 <strong>매우 긍정적 반응</strong></li>
+        <li>우선 투입 예정 3개 단지 제시 (서대문 푸르지오, e편한세상 부평역, 헬리오시티)</li>
+        <li>아파트너 불참 시 <strong>단독 진행 가능성</strong> 검토 필요</li>
+      </ul>
+    </div>
+
+    <!-- ════════════════ SECTION 2 ════════════════ -->
+    <div class="section">
+      <div class="section-header">
+        <h2>2. WPS 프로그램 및 오진양행 구조</h2>
+      </div>
+      <hr class="section-divider">
+
+      <ul>
+        <li><strong>WPS = We Proudly Serve Starbucks Coffee Program</strong></li>
+        <li>호텔, 골프장, 레스토랑 등 프리미엄 공간에 스타벅스 커피를 제공하는 B2B 솔루션</li>
+        <li>오진양행은 에스프레소 머신 공급 전담, 네슬레와 사실상 독점 파트너십</li>
+      </ul>
+
+      <div class="sub-title">라이센스 발급 프로세스</div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:60px;">단계</th>
+            <th style="width:180px;">주체</th>
+            <th>내용</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>사업 주체 (두꺼비세상/SPC)</td>
+            <td>오진양행에 도입 협의</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>오진양행</td>
+            <td>네슬레에 해당 단지 라이센스 요청</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>네슬레</td>
+            <td>심사 및 승인</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>네슬레 → 사업 주체</td>
+            <td>라이센스 발급</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>라이센스 승인 요청자 명의 = 사업 주체 (SPC 설립 시 <strong>SPC 명의</strong>로 발급)</p>
+    </div>
+
+  </div>
+
+  <!-- ════════════════ SECTION 3 ════════════════ -->
+  <div class="page section-page">
+
+    <div class="section">
+      <div class="section-header">
+        <h2>3. 아파트너 현황 및 문제점</h2>
+      </div>
+      <hr class="section-divider">
+
+      <div class="sub-title">e편한세상 송도 (아파트너 WPS 최초 오픈 단지)</div>
+      <ul>
+        <li>아파트너가 직접 관리하지 않고 '우리관리'에 운영 위탁</li>
+        <li>기형적 운영 구조 → 오진양행 측 <strong>"신뢰가 없다"</strong>는 평가</li>
+      </ul>
+
+      <div class="sub-title">헬리오시티 (9,510세대)</div>
+      <ul>
+        <li>단지 상가에 스타벅스 직영 매장 입점</li>
+        <li>네슬레 측에서 WPS 라이센스 승인을 부담스러워하는 상태</li>
+        <li>4월까지 결론 내기로 했다고 함</li>
+      </ul>
+
+      <div class="sub-title">오피스너 사례 (새마을 롯데캐슬 오피스텔)</div>
+      <ul>
+        <li>아파트너 내부에서 공유받은 건</li>
+        <li>음료 4,000원, 관리 엉망</li>
+        <li>오진양행 측에서 상당한 핀잔</li>
+      </ul>
+    </div>
+
+    <!-- ════════════════ SECTION 4 ════════════════ -->
+    <div class="section">
+      <div class="section-header">
+        <h2>4. SPC 제안 및 오진양행 반응</h2>
+      </div>
+      <hr class="section-divider">
+
+      <p>SPC 설립을 제안 → 오진양행 측 <strong>"매우 긍정적"</strong> 반응</p>
+
+      <div class="sub-title">우선 투입 예정 3개 단지</div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:50px;">순위</th>
+            <th>단지명</th>
+            <th style="width:100px;">세대수</th>
+            <th>비고</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>서대문 푸르지오 센트럴파크</td>
+            <td>832세대</td>
+            <td>정민서 대표단지</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>e편한세상 부평역 센트럴파크</td>
+            <td>1,500세대</td>
+            <td>2024.12 입주</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>헬리오시티</td>
+            <td>9,510세대</td>
+            <td>승인 유예 요청(5월)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="sub-title">오진양행이 중요시하는 사항</div>
+      <ul>
+        <li>스타벅스 로고 무단 사용 금지</li>
+        <li>인테리어에 녹색(스타벅스 시그니처 컬러) 사용 금지</li>
+        <li>관리 품질 유지</li>
+      </ul>
+
+      <div class="sub-title">약속한 사항</div>
+      <ul>
+        <li>SPC 대표로서 직원 약 2명 배치</li>
+        <li>해당 단지들을 순회하며 네슬레 가이드라인 준수 여부 지속 모니터링</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- ════════════════ SECTION 5 + 6 ════════════════ -->
+  <div class="page section-page">
+
+    <div class="section">
+      <div class="section-header">
+        <h2>5. SPC 구조</h2>
+      </div>
+      <hr class="section-divider">
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:180px;">주체</th>
+            <th>역할</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>법무법인 황해</strong></td>
+            <td>입찰 수주, 법률 지원</td>
+          </tr>
+          <tr>
+            <td><strong>아파트너</strong></td>
+            <td>주물·운영 지원, 단지 네트워크</td>
+          </tr>
+          <tr>
+            <td><strong>오진양행</strong></td>
+            <td>에스프레소 머신 공급, 네슬레 라이센스 중개</td>
+          </tr>
+          <tr>
+            <td><strong>SPC</strong></td>
+            <td>실질 운영, 관리 인력 배치, 품질 관리</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ════════════════ SECTION 6 ════════════════ -->
+    <div class="section">
+      <div class="section-header">
+        <h2>6. 관리회사 동향</h2>
+      </div>
+      <hr class="section-divider">
+
+      <ul>
+        <li>우리관리, 타워PMC 등 관리회사들이 지속적으로 오진양행에 WPS 도입 요청</li>
+        <li>오진양행: <strong>"SPC 만들면 우리관리에도 한번 얘기해 보라"</strong></li>
+        <li>"우리관리는 아파트너 관계 때문에 불가"라고 답변</li>
+      </ul>
+
+      <p><strong>기회 요소:</strong> 관리회사들의 WPS 수요가 높으므로, 향후 SPC를 통해 관리회사 채널로 수수료 수익을 확보하는 모델이 충분히 가능하다. 우리관리 이외의 관리회사들과의 협력 채널을 적극 모색할 필요가 있다.</p>
+    </div>
+
+    <!-- ════════════════ SECTION 7 ════════════════ -->
+    <div class="section">
+      <div class="section-header">
+        <h2>7. 비용 구조</h2>
+      </div>
+      <hr class="section-divider">
+
+      <table>
+        <thead>
+          <tr>
+            <th>항목</th>
+            <th style="width:160px;">금액</th>
+            <th style="width:120px;">비고</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>에스프레소 + 우유스팀 머신</td>
+            <td><strong>대당 2,800만원</strong></td>
+            <td>선불</td>
+          </tr>
+          <tr>
+            <td>에스프레소 전용 머신</td>
+            <td><strong>대당 1,900만원</strong></td>
+            <td>선불</td>
+          </tr>
+          <tr>
+            <td>월 운영비 (원두 등)</td>
+            <td>약 100만원/단지</td>
+            <td>월 고정비</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <!-- ════════════════ SECTION 8 ════════════════ -->
+  <div class="page section-page">
+
+    <div class="section">
+      <div class="section-header">
+        <h2>8. 향후 방향 및 의사결정 사항</h2>
+      </div>
+      <hr class="section-divider">
+
+      <div class="sub-title">① 라이센스 승인자 변경</div>
+      <ul>
+        <li>헬리오시티의 경우, 기존 아파트너에서 SPC 명의로 승인자 변경은 크게 문제되지 않음</li>
+      </ul>
+
+      <div class="sub-title">② 아파트너 불참 시 단독 진행 가능</div>
+      <ul>
+        <li>아파트너가 5억 예치를 못할 경우 → <strong>법무법인 100% 단독 사업</strong>으로 진행</li>
+        <li>아파트너가 사실상 포기한 사업을 가져오는 형태</li>
+        <li>지분 혼합 없이 독자 운영, 향후 합류 시 좋은 조건으로 주식 제공</li>
+        <li>아파트너 측에서 크게 문제 삼지 않을 것으로 판단</li>
+      </ul>
+
+      <div class="sub-title">③ 오진양행에 요청한 사항</div>
+      <ul>
+        <li>과거 아파트너 건은 잊어주고 <strong>SPC로 새롭게 시작</strong></li>
+        <li>헬리오시티 승인 건 <strong>5월까지 유예 요청</strong></li>
+        <li>오진양행: <strong>"계속 네슬레에 얘기하겠다"</strong></li>
+      </ul>
+
+      <div class="sub-title">대표님 의사결정 필요 사항</div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:200px;">항목</th>
+            <th>내용</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>SPC 단독 진행 여부</strong></td>
+            <td>아파트너 불참 시 법무법인 100% 단독</td>
+          </tr>
+          <tr>
+            <td><strong>머신 투자 재원</strong></td>
+            <td>단지당 1,900~2,800만원 선불</td>
+          </tr>
+          <tr>
+            <td><strong>관리 인력</strong></td>
+            <td>순회 관리 직원 2명 채용 계획</td>
+          </tr>
+          <tr>
+            <td><strong>천상현 대표님 논의</strong></td>
+            <td>위 내용 토대로 방향성 확정</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+</body>
+</html>
